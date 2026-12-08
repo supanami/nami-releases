@@ -1,0 +1,77 @@
+# 由 install.sh 下载，重新运行安装命令会更新；配置在 .env 与 config.toml。
+# 镜像版本由发布流程写入 nami-releases 中的这份文件。
+name: nami
+
+x-service: &service
+  restart: unless-stopped
+  logging: { driver: local }
+
+services:
+  postgres:
+    <<: *service
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: nami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U nami
+      interval: 5s
+
+  redis:
+    <<: *service
+    image: redis:8.10.0-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD:?} --appendonly yes
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?}
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: redis-cli ping | grep -q PONG
+      interval: 5s
+
+  panel:
+    <<: *service
+    image: ghcr.io/supanami/nami-panel:1.0.0
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    volumes:
+      - ./config.toml:/etc/nami/config.toml:ro
+      - data:/etc/nami/data
+      - ./logs:/etc/nami/logs
+
+  caddy:
+    <<: *service
+    image: caddy:2.11.9-alpine
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy:/data
+
+configs:
+  caddyfile:
+    # 原样转发 X-Forwarded-For，由面板按后台设置的 CDN IP 段找出客户端
+    content: |
+      {
+        servers {
+          trusted_proxies static 0.0.0.0/0 ::/0
+        }
+      }
+
+      ${NAMI_DOMAIN:?} {
+        encode
+        reverse_proxy panel:4433
+      }
+
+volumes:
+  postgres:
+  redis:
+  data:
+  caddy:
