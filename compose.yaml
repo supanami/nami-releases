@@ -33,14 +33,13 @@ services:
 
   panel:
     <<: *service
-    image: ghcr.io/supanami/nami-panel:1.0.0
+    image: ghcr.io/supanami/nami-panel:1.0.1
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
     volumes:
       - ./config.toml:/etc/nami/config.toml:ro
-      - data:/etc/nami/data
-      - ./logs:/etc/nami/logs
+      - ./data:/etc/nami/data
 
   caddy:
     <<: *service
@@ -73,5 +72,4 @@ configs:
 volumes:
   postgres:
   redis:
-  data:
   caddy:

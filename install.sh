@@ -211,7 +211,7 @@ main() {
 
   install -d -m 0700 "$dir"
   cd "$dir"
-  install -d -o 65534 -g 65534 -m 0750 logs
+  install -d -o 65534 -g 65534 -m 0750 data
   local admin='' admin_password=''
   if [[ ! -f .env ]]; then
     choose_lang
@@ -235,7 +235,7 @@ main() {
     say "在后台设置里把公开地址设为 https://$domain，并配置邮件（SMTP）${admin_password:+；登录后请修改密码}" \
       "In Settings, set the public URL to https://$domain and set up email (SMTP)${admin_password:+, and change the password}"
   fi
-  say "配置：$dir/config.toml  日志：$dir/logs" "Configuration: $dir/config.toml  Logs: $dir/logs"
+  say "配置：$dir/config.toml  日志：$dir/data/logs" "Configuration: $dir/config.toml  Logs: $dir/data/logs"
 }
 
 # Called last, so a download cut short runs nothing.
