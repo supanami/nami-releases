@@ -1,0 +1,8 @@
+{
+  "runtime": 1,
+  "sha256": {
+    "aarch64": "4cb613c1649f10078f4293b1b793b9081b16074700a31cda26692531b43ebe2a",
+    "x86_64": "29a2bc039448d270e1aed2850d1669ab7f49b126553f7afca37dec566d125a6b"
+  },
+  "version": "1.0.0"
+}
