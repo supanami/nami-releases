@@ -32,7 +32,7 @@ services:
 
   panel:
     <<: *service
-    image: ghcr.io/supanami/nami-panel:1.0.0@sha256:f4fb415e86cf51c112e43c5f59ec477d95b0242bc53138dbb9774ad705bcc524
+    image: ghcr.io/supanami/nami-panel:1.1.0@sha256:c235604e1fbe260282bd27646a9e7dfcd4e9ae72fe9a7ef2a113cf7a687a226c
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }

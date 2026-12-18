@@ -10,8 +10,8 @@
 set -euo pipefail
 
 dir=/opt/nami
-version=1.0.0
-compose_sha=1f5d43a1c3a7be59ea01c9fe42ad154793b7290c914b470d57372972c5479687
+version=1.1.0
+compose_sha=ddb1b2a05055f161266d2bc86e8730729c9b457118bd30c309a71f0efc3b710a
 base=https://github.com/supanami/nami-releases/releases/download/panel-v$version
 
 lang=${NAMI_LANG:-}
