@@ -5,9 +5,9 @@ set -euo pipefail
 
 # Filled together when publishing the Node release.
 repository=supanami/nami-releases
-version=1.0.0
-sha256_x86_64=29a2bc039448d270e1aed2850d1669ab7f49b126553f7afca37dec566d125a6b
-sha256_aarch64=4cb613c1649f10078f4293b1b793b9081b16074700a31cda26692531b43ebe2a
+version=1.1.0
+sha256_x86_64=e2c7047e2a9b5ca2c35a25de4989e592938f514bb7ca25b8d0b83716261f8be4
+sha256_aarch64=1a88217a12426c772a569f1b554baa6e300dbb8c7cd363590b0e29656654a6b0
 
 fail() {
   printf '%s\n' "$*" >&2
